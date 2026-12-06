@@ -22,7 +22,7 @@ function home(){
   <h2>Wat wil je oefenen?</h2><div class="grid">${VAKKEN.map(v=>`<button class="main" data-v="${v.id}">${v.naam}${store.best[v.id]?`<br><small>Laatste keer: ${store.best[v.id]}</small>`:""}</button>`).join("")}</div>
   <p class="small" id="off">${offline}</p>`;
   app.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{store.mode=b.dataset.m;save();home()});
-  app.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>{const v=VAKKEN.find(v=>v.id==b.dataset.v);v.teksten?texts(v):start(v,round(v))});
+  app.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>{const v=VAKKEN.find(v=>v.id==b.dataset.v);v.run?v.run(v):v.teksten?texts(v):start(v,round(v))});
   window.scrollTo(0,0);
 }
 function texts(v){
