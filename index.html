@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Taaltrainer">
+<meta name="theme-color" content="#1f5f8b">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<title>Taaltrainer groep 7</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Verdana,sans-serif;font-size:19px;line-height:1.55;background:#f3f6f8;color:#1c2730;
+ padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+main{max-width:1100px;margin:0 auto;padding:20px}
+h1{font-size:28px;margin:8px 0}h2{font-size:22px}
+button{font:inherit;min-height:52px;padding:10px 20px;border:2px solid #1f5f8b;border-radius:12px;background:#fff;color:#1f5f8b;cursor:pointer;touch-action:manipulation}
+button.main,button.on{background:#1f5f8b;color:#fff}
+button:disabled{opacity:.45}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.card{background:#fff;border:1px solid #cdd8e0;border-radius:14px;padding:18px;margin-bottom:14px}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:12px 0}
+.opt{display:block;width:100%;text-align:left;margin:10px 0;color:#1c2730;border-color:#9db2c2}
+.opt.on{background:#dcecf7;color:#1c2730;border-color:#1f5f8b;border-width:4px}
+.opt.good{background:#dff2df;border-color:#2c7a2c;opacity:1}.opt.bad{background:#fde3df;border-color:#b3341f;opacity:1}
+input{font:inherit;font-size:24px;width:100%;padding:12px;border:2px solid #9db2c2;border-radius:12px}
+.fb{border-radius:12px;padding:14px 18px;margin-top:14px;border:2px solid}
+.fb.good{background:#eef9ee;border-color:#2c7a2c}.fb.bad{background:#fff0ed;border-color:#b3341f}
+.tag{display:inline-block;font-size:15px;background:#e6edf2;border-radius:20px;padding:3px 12px}
+.small{font-size:15px;color:#52636f}
+.split{display:grid;gap:16px}
+@media(min-width:900px){.split{grid-template-columns:1fr 1fr;align-items:start}.split .text{max-height:80vh;overflow:auto;-webkit-overflow-scrolling:touch}}
+@media(max-width:899px){.split .text{max-height:55vh;overflow:auto;-webkit-overflow-scrolling:touch}}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{border:1px solid #9db2c2;padding:6px;text-align:left;vertical-align:top}
+</style>
+</head>
+<body>
+<main id="app">Laden...</main>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
