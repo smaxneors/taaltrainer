@@ -177,7 +177,7 @@ function pickItems(pool,n,mixed){
 
 // ---------- beginscherm ----------
 function rekHome(){
-  leave();R=null;
+  leave();R=null;CHAIN=null;
   const len=store.rkLen||12;
   app.innerHTML=`<div class="row"><button id="back">Terug</button></div><h1>Rekenen</h1>
   <p class="small">Je hebt geen papier nodig. Rekenen in je hoofd mag, of schrijf op het kladblok op het scherm.</p>
@@ -335,7 +335,7 @@ function savePad(){const cv=q$("#cv"),box=q$("#padbox");if(cv&&box&&!box.hidden)
 function result(){
   document.onkeydown=null;
   const good=R.res.filter(r=>r.ok).length,n=R.res.length,wrong=R.res.filter(r=>!r.ok);
-  store.best["rk-"+R.bk]=`${good} van ${n}`;store.best.rk=`${good} van ${n}`;save();
+  store.best["rk-"+R.bk]=`${good} van ${n}`;store.best.rk=`${good} van ${n}`;save();if(CHAIN)CHAIN.mark();
   let dom="";
   if(R.long){const g={};R.res.forEach(r=>{(g[r.x.dom]=g[r.x.dom]||[0,0]);g[r.x.dom][1]++;if(r.ok)g[r.x.dom][0]++});dom=`<div class="card"><b>Per onderdeel</b>${Object.entries(g).map(([k,v])=>`<br>${esc(k)}: ${v[0]} van ${v[1]}`).join("")}</div>`}
   const mcTxt=(u,t)=>u.kind==="mc"&&typeof u.o[0]!=="object"?rich(t):esc(t);
@@ -344,8 +344,9 @@ function result(){
    ${wrong.map(r=>{const x=r.x;const f=r.single?[{u:unitFor(x,0,false),shown:null}]:r.fails;
      return `<div class="fb bad"><span class="tag">${esc(R.long?x.dom+" · vraag "+x.nr:NAME[x.topic])}</span><br><b>${rich(x.kind==="steps"?x.q:x.q)}</b>
      ${r.single&&x.kind!=="steps"?"":""}${r.fails.map(fl=>`<br>${x.kind==="steps"&&!r.single?`<i>${rich(fl.u.q)}</i><br>`:""}Jouw antwoord: ${mcTxt(fl.u,fl.shown)}<br>Goed antwoord: <b>${mcTxt(fl.u,fl.right)}</b>${fl.note?`<br>${esc(fl.note)}`:""}<br>Waarom: ${rich(fl.u.w||x.w)}`).join("")}</div>`}).join("")}
-   <div class="row">${wrong.length?`<button class="main" id="again">Oefen deze fouten nog eens</button>`:""}<button id="h">Naar Rekenen</button><button id="h2">Naar het begin</button></div>`;
+   <div class="row">${CHAIN?`<button class="main" id="nx">${CHAIN.nextLabel()}</button>`:""}${wrong.length?`<button class="main" id="again">Oefen deze fouten nog eens</button>`:""}<button id="h">Naar Rekenen</button><button id="h2">Naar het begin</button></div>`;
   q$("#h").onclick=rekHome;q$("#h2").onclick=()=>{leave();home()};
+  const nx=q$("#nx");if(nx)nx.onclick=()=>CHAIN.next();
   const a=q$("#again");if(a){const bk=R.bk;a.onclick=()=>begin(shuffle(wrong.map(r=>r.x)),bk+"-fouten",false,"oefen")}
   window.scrollTo(0,0);
 }

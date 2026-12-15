@@ -10,17 +10,17 @@ const key=x=>x.q+"|"+x.a?.[0]+"|"+(x.ans||x.o?.[0])+(x.text?"|"+x.text.titel:"")
 const round=v=>v.mix?v.mix.flatMap(([f,n])=>pick(v.items.filter(f),n)):pick(v.items,v.n);
 const withText=t=>t.v.map(x=>Object.assign(x,{text:t}));
 const $=s=>app.querySelector(s);
-let S=null,offline="";
+let S=null,offline="",CHAIN=null;
 
 function home(){
-  S=null;
+  S=null;CHAIN=null;
   app.innerHTML=`<h1>Taaltrainer groep 7</h1>
   <div class="row"><span>Kies eerst:</span>
    <button data-m="oefen" class="${store.mode=="oefen"?"on":""}">Oefenen</button>
    <button data-m="toets" class="${store.mode=="toets"?"on":""}">Toets</button></div>
   <p class="small">${store.mode=="oefen"?"Oefenen: na elke vraag zie je of het goed is en waarom.":"Toets: je ziet pas aan het eind wat goed en fout was."}</p>
   <h2>Wat wil je oefenen?</h2><div class="grid">${VAKKEN.map(v=>`<button class="main" data-v="${v.id}">${v.naam}${store.best[v.id]?`<br><small>Laatste keer: ${store.best[v.id]}</small>`:""}</button>`).join("")}</div>
-  <p class="small" id="off">${offline}</p>`;
+  <p class="small" id="off">${offline}</p><p class="small">Versie 4 (Malta-update)</p>`;
   app.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{store.mode=b.dataset.m;save();home()});
   app.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>{const v=VAKKEN.find(v=>v.id==b.dataset.v);v.run?v.run(v):v.teksten?texts(v):start(v,round(v))});
   window.scrollTo(0,0);
@@ -92,12 +92,13 @@ function show(){
 function next(){if(window.speechSynthesis)speechSynthesis.cancel();S.i++;S.i<S.items.length?show():result()}
 function result(){
   const good=S.res.filter(r=>r.ok).length,n=S.res.length,wrong=S.res.filter(r=>!r.ok);
-  store.best[S.bk]=`${good} van ${n}`;save();
+  store.best[S.bk]=`${good} van ${n}`;save();if(CHAIN)CHAIN.mark();
   app.innerHTML=`<h1>Klaar! ${good} van de ${n} goed</h1>
    <p>${wrong.length?"Kijk rustig naar de uitleg. Zo leer je het meest.":"Alles goed, knap gedaan!"}</p>
    ${wrong.map(r=>`<div class="fb bad"><span class="tag">${esc(r.x.c)}</span><br>${r.x.text?`<span class="small">Tekst: ${esc(r.x.text.titel)}</span><br>`:""}${r.x.t=="dictee"?"Dictee: "+esc(r.x.q):esc(r.x.q)}<br>Jouw antwoord: ${esc(r.answer)}<br>Goed antwoord: <b>${esc(r.right)}</b><br>Waarom: ${esc(r.x.w)}</div>`).join("")}
-   <div class="row">${wrong.length?`<button class="main" id="again">Oefen deze fouten nog eens</button>`:""}<button id="h">Naar het begin</button></div>`;
+   <div class="row">${CHAIN?`<button class="main" id="nx">${CHAIN.nextLabel()}</button>`:""}${wrong.length?`<button class="main" id="again">Oefen deze fouten nog eens</button>`:""}<button id="h">Naar het begin</button></div>`;
   $("#h").onclick=home;
+  const nx=$("#nx");if(nx)nx.onclick=()=>CHAIN.next();
   const a=$("#again");
   if(a){const {v,bk}=S;a.onclick=()=>{start(v,shuffle(wrong.map(r=>r.x.src)),bk+"-fouten");S.mode="oefen";show()}}
   window.scrollTo(0,0);
