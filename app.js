@@ -15,14 +15,16 @@ let S=null,offline="",CHAIN=null;
 function home(){
   S=null;CHAIN=null;
   app.innerHTML=`<h1>Taaltrainer groep 7</h1>
+  ${window.__v5?`<div class="row"><button class="main" id="vd">Naar Vandaag (dagplan)</button></div>`:""}
   <div class="row"><span>Kies eerst:</span>
    <button data-m="oefen" class="${store.mode=="oefen"?"on":""}">Oefenen</button>
    <button data-m="toets" class="${store.mode=="toets"?"on":""}">Toets</button></div>
   <p class="small">${store.mode=="oefen"?"Oefenen: na elke vraag zie je of het goed is en waarom.":"Toets: je ziet pas aan het eind wat goed en fout was."}</p>
   <h2>Wat wil je oefenen?</h2><div class="grid">${VAKKEN.map(v=>`<button class="main" data-v="${v.id}">${v.naam}${store.best[v.id]?`<br><small>Laatste keer: ${store.best[v.id]}</small>`:""}</button>`).join("")}</div>
-  <p class="small" id="off">${offline}</p><p class="small">Versie 4 (Malta-update)</p>`;
+  <p class="small" id="off">${offline}</p><p class="small">Versie 5 (Malta: dagplan en spelletjes)</p>`;
   app.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{store.mode=b.dataset.m;save();home()});
   app.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>{const v=VAKKEN.find(v=>v.id==b.dataset.v);v.run?v.run(v):v.teksten?texts(v):start(v,round(v))});
+  const vd=$("#vd");if(vd)vd.onclick=()=>__v5.vandaag();
   window.scrollTo(0,0);
 }
 function texts(v){
@@ -83,7 +85,7 @@ function show(){
     checked=true;
     app.querySelectorAll("[data-o]").forEach(b=>{b.disabled=true;b.classList.remove("on");const o=x.opts[+b.dataset.o];if(o===right)b.classList.add("good");else if(o===answer)b.classList.add("bad")});
     if(inp)inp.readOnly=true,inp.blur();
-    $("#fb").innerHTML=`<div class="fb ${ok?"good":"bad"}"><b>${ok?"Goed gedaan! :)":"Nog niet goed."}</b>${ok?"":`<br>Jouw antwoord: ${esc(answer)}<br>Goed antwoord: <b>${esc(right)}</b>`}<br>Waarom: ${esc(x.w)}</div>`;
+    $("#fb").innerHTML=`<div class="fb ${ok?"good":"bad"}"><b>${ok?(window.__fun?__fun.good():"Goed gedaan! :)"):"Nog niet goed."}</b>${ok?"":`<br>Jouw antwoord: ${esc(answer)}<br>Goed antwoord: <b>${esc(right)}</b>`}<br>Waarom: ${esc(x.w)}</div>`;
     go.textContent=S.i==S.items.length-1?"Bekijk resultaat":"Volgende vraag";
     $("#fb").scrollIntoView({block:"nearest"});
   };
@@ -93,7 +95,7 @@ function next(){if(window.speechSynthesis)speechSynthesis.cancel();S.i++;S.i<S.i
 function result(){
   const good=S.res.filter(r=>r.ok).length,n=S.res.length,wrong=S.res.filter(r=>!r.ok);
   store.best[S.bk]=`${good} van ${n}`;save();if(CHAIN)CHAIN.mark();
-  app.innerHTML=`<h1>Klaar! ${good} van de ${n} goed</h1>
+  app.innerHTML=`<h1>Klaar! ${good} van de ${n} goed</h1>${window.__fun&&S.mode!=="toets"?__fun.award(good,n,S.bk):""}
    <p>${wrong.length?"Kijk rustig naar de uitleg. Zo leer je het meest.":"Alles goed, knap gedaan!"}</p>
    ${wrong.map(r=>`<div class="fb bad"><span class="tag">${esc(r.x.c)}</span><br>${r.x.text?`<span class="small">Tekst: ${esc(r.x.text.titel)}</span><br>`:""}${r.x.t=="dictee"?"Dictee: "+esc(r.x.q):esc(r.x.q)}<br>Jouw antwoord: ${esc(r.answer)}<br>Goed antwoord: <b>${esc(r.right)}</b><br>Waarom: ${esc(r.x.w)}</div>`).join("")}
    <div class="row">${CHAIN?`<button class="main" id="nx">${CHAIN.nextLabel()}</button>`:""}${wrong.length?`<button class="main" id="again">Oefen deze fouten nog eens</button>`:""}<button id="h">Naar het begin</button></div>`;
@@ -103,7 +105,7 @@ function result(){
   if(a){const {v,bk}=S;a.onclick=()=>{start(v,shuffle(wrong.map(r=>r.x.src)),bk+"-fouten");S.mode="oefen";show()}}
   window.scrollTo(0,0);
 }
-home();
+window.__v5?__v5.vandaag():home();
 if("serviceWorker" in navigator){
   navigator.serviceWorker.register("sw.js").then(()=>navigator.serviceWorker.ready).then(()=>{offline="Klaar voor gebruik zonder internet.";const e=document.getElementById("off");if(e)e.textContent=offline}).catch(()=>{});
 }

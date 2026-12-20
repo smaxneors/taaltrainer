@@ -73,7 +73,17 @@ function checkUnit(u,ans){
   if(u.kind==="time"){const t=parseTime(ans);return{ok:t!==null&&t===+u.v}}
   const p=parseNum(ans);if(!p)return{ok:false};
   const [vn,vd]=u.v.split("/").map(Number);
-  if(p.n*vd!==vn*p.d)return{ok:false};
+  if(p.n*vd!==vn*p.d){
+    if(u.bad){for(const b of u.bad){const [bn,bd]=b.v.split("/").map(Number);if(p.n*bd===bn*p.d)return{ok:false,bad:b.m}}}
+    const ra=(p.n/p.d)/(vn/vd);
+    if(isFinite(ra)&&ra>0&&vn!==0){
+      if(Math.abs(ra/10-1)<1e-9||Math.abs(ra/100-1)<1e-9||Math.abs(ra/1000-1)<1e-9)return{ok:false,bad:"Je antwoord is "+(Math.round(ra))+" keer te groot. Kijk waar de komma staat, of hoeveel nullen er zijn."};
+      if(Math.abs(ra*10-1)<1e-9||Math.abs(ra*100-1)<1e-9||Math.abs(ra*1000-1)<1e-9)return{ok:false,bad:"Je antwoord is "+(Math.round(1/ra))+" keer te klein. Kijk waar de komma staat, of hoeveel nullen er zijn."};
+    }
+    return{ok:false};
+  }
+  if(u.dec!=null){const s=String(ans).trim().replace(".",",");const dg=s.includes(",")?s.split(",")[1].length:0;
+    if(dg!==u.dec)return{ok:false,note:"Het getal klopt, maar je moet het precies afronden op "+(u.dec==1?"tienden: 1 cijfer achter de komma":"honderdsten: 2 cijfers achter de komma")+"."}}
   if(u.req==="mixed"&&p.form!=="mixed"&&!(p.form==="int"))return{ok:false,note:"Dat is hetzelfde getal, maar schrijf het als gemengd getal (met hele en een breuk)."};
   if(u.simp&&(p.form==="frac"||p.form==="mixed")&&!p.red)return{ok:false,note:"Bijna! Het getal klopt, maar de breuk kan nog korter. Maak hem zo klein mogelijk."};
   return{ok:true};
@@ -288,14 +298,14 @@ function verify(){
   c.checked=true;c.ok=r.ok;
   const shown=u.kind==="mc"?(typeof u.o[0]==="object"?"plaatje "+"ABCD"[c.sel]:u.o[u._ord[c.sel]]):ans;
   const right=u.kind==="mc"?(typeof u.o[0]==="object"?"plaatje "+"ABCD"[u._ci]:u.o[0]):(u.a+(u.unit&&u.unit!=="€"&&!String(u.a).includes("€")?" "+u.unit:""));
-  const rec={u,ok:r.ok,shown,right,note:r.note,chk:!!u.chk};
+  const rec={u,ok:r.ok,shown,right,note:r.note,bad:r.bad,chk:!!u.chk};
   c.rec=rec;
   if(R.mode==="toets"){return advance()}
   document.onkeydown=null;
   const pd=q$("#pad");if(pd)pd.classList.add("off");
   const an=q$("#ans");if(an)an.classList.add("ro");
   if(u.kind==="mc")app.querySelectorAll("[data-o]").forEach(b=>{b.disabled=true;b.classList.remove("on");const k=+b.dataset.o;if(k===u._ci)b.classList.add("good");else if(k===c.sel)b.classList.add("bad")});
-  q$("#fb").innerHTML=`<div class="fb ${r.ok?"good":"bad"}"><b>${r.ok?"Goed gedaan! :)":(r.note?"Bijna!":"Nog niet goed.")}</b>${r.ok?"":`${r.note?`<br>${esc(r.note)}`:""}<br>Jouw antwoord: ${u.kind==="mc"&&typeof u.o[0]!=="object"?rich(shown):esc(shown)}<br>Goed antwoord: <b>${u.kind==="mc"&&typeof u.o[0]!=="object"?rich(right):esc(right)}</b>`}<br>Waarom: ${rich(u.w||x.w)}</div>`;
+  q$("#fb").innerHTML=`<div class="fb ${r.ok?"good":"bad"}"><b>${r.ok?(window.__fun?__fun.good():"Goed gedaan! :)"):(r.note?"Bijna!":"Nog niet goed.")}</b>${r.ok?"":`${r.note?`<br>${esc(r.note)}`:""}<br>Jouw antwoord: ${u.kind==="mc"&&typeof u.o[0]!=="object"?rich(shown):esc(shown)}<br>Goed antwoord: <b>${u.kind==="mc"&&typeof u.o[0]!=="object"?rich(right):esc(right)}</b>${r.bad?`<br><b>Let op:</b> ${esc(r.bad)}`:""}`}<br>Waarom: ${rich(u.w||x.w)}</div>`;
   go.disabled=false;
   go.textContent=lastUnit()?"Bekijk resultaat":(c.guided&&R.si<x.steps.length-1?"Volgende stap":"Volgende vraag");
   q$("#fb").scrollIntoView({block:"nearest"});
@@ -339,11 +349,11 @@ function result(){
   let dom="";
   if(R.long){const g={};R.res.forEach(r=>{(g[r.x.dom]=g[r.x.dom]||[0,0]);g[r.x.dom][1]++;if(r.ok)g[r.x.dom][0]++});dom=`<div class="card"><b>Per onderdeel</b>${Object.entries(g).map(([k,v])=>`<br>${esc(k)}: ${v[0]} van ${v[1]}`).join("")}</div>`}
   const mcTxt=(u,t)=>u.kind==="mc"&&typeof u.o[0]!=="object"?rich(t):esc(t);
-  app.innerHTML=`<h1>Klaar! ${good} van de ${n} goed</h1>
+  app.innerHTML=`<h1>Klaar! ${good} van de ${n} goed</h1>${window.__fun&&R.mode!=="toets"?__fun.award(good,n,R.bk):""}
    <p>${wrong.length?"Kijk rustig naar de uitleg. Zo leer je het meest.":"Alles goed, knap gedaan!"}</p>${dom}
    ${wrong.map(r=>{const x=r.x;const f=r.single?[{u:unitFor(x,0,false),shown:null}]:r.fails;
      return `<div class="fb bad"><span class="tag">${esc(R.long?x.dom+" · vraag "+x.nr:NAME[x.topic])}</span><br><b>${rich(x.kind==="steps"?x.q:x.q)}</b>
-     ${r.single&&x.kind!=="steps"?"":""}${r.fails.map(fl=>`<br>${x.kind==="steps"&&!r.single?`<i>${rich(fl.u.q)}</i><br>`:""}Jouw antwoord: ${mcTxt(fl.u,fl.shown)}<br>Goed antwoord: <b>${mcTxt(fl.u,fl.right)}</b>${fl.note?`<br>${esc(fl.note)}`:""}<br>Waarom: ${rich(fl.u.w||x.w)}`).join("")}</div>`}).join("")}
+     ${r.single&&x.kind!=="steps"?"":""}${r.fails.map(fl=>`<br>${x.kind==="steps"&&!r.single?`<i>${rich(fl.u.q)}</i><br>`:""}Jouw antwoord: ${mcTxt(fl.u,fl.shown)}<br>Goed antwoord: <b>${mcTxt(fl.u,fl.right)}</b>${fl.note?`<br>${esc(fl.note)}`:""}${fl.bad?`<br><b>Let op:</b> ${esc(fl.bad)}`:""}<br>Waarom: ${rich(fl.u.w||x.w)}`).join("")}</div>`}).join("")}
    <div class="row">${CHAIN?`<button class="main" id="nx">${CHAIN.nextLabel()}</button>`:""}${wrong.length?`<button class="main" id="again">Oefen deze fouten nog eens</button>`:""}<button id="h">Naar Rekenen</button><button id="h2">Naar het begin</button></div>`;
   q$("#h").onclick=rekHome;q$("#h2").onclick=()=>{leave();home()};
   const nx=q$("#nx");if(nx)nx.onclick=()=>CHAIN.next();
