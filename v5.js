@@ -101,10 +101,12 @@ function vandaag(di,msg){
    <div class="tiles">${tiles.map((t,k)=>{const d=tileDone(cur,t),bn=t.blocks.filter((b,i)=>v.blk[blkKey(cur,t,i)]).length;
      return `<div class="tile ${d?"done":""}"><h2>${d?"✓ ":""}${esc(t.titel)}</h2><span class="min">± ${t.min} minuten</span><div class="sub">${esc(t.sub)}</div>
        <button class="main" data-t="${k}">${d?"Nog een keer":bn?"Verder":"Start"}</button></div>`}).join("")}</div>
+   <div class="tile ${v.blk[cur+"-x"]?"done":""}" style="min-height:0;margin-bottom:14px"><h2>${v.blk[cur+"-x"]?"✓ ":""}Extra rekenen <span class="min">(mag, hoeft niet) ± 10 minuten</span></h2><div class="sub">Meer verhaalsommen en sommen van jouw foutenlijst. Gebruik het kladblok met de Pencil. Je krijgt er extra sterren voor.</div><button class="main" id="xr">${v.blk[cur+"-x"]?"Nog een keer":"Start extra rekenen"}</button></div>
    <div class="card"><b>Tip van vandaag</b><br>${esc(p.tip)}</div>
    <div class="row"><button data-x="flits" ${all?"":'style="opacity:.75"'}>Bonus: flitsronde (60 seconden)${all?"":" · eerst de 3 tegels"}</button><button data-x="pas">Mijn Malta-paspoort</button><button data-x="alle">Alle onderdelen</button></div>
    <p class="small">Wil je een andere dag doen? Tik op een nummer hierboven.</p>`;
   app.querySelectorAll("[data-d]").forEach(b=>b.onclick=()=>{V().sel=+b.dataset.d;save();vandaag()});
+  const xr=app.querySelector("#xr");if(xr)xr.onclick=()=>extra(cur);
   app.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>startTile(cur,+b.dataset.t));
   app.querySelectorAll("[data-x]").forEach(b=>b.onclick=()=>{const x=b.dataset.x;if(x=="flits")flitsIntro(cur);else if(x=="pas")paspoort(cur);else home()});
   window.scrollTo(0,0);
@@ -160,6 +162,19 @@ function freeRead(di,t){
   $("#done").onclick=()=>{clearInterval(iv);if(!v.blk[k]){v.stars+=3}v.blk[k]=1;save();vandaag(di,complete(di)||"Lekker gelezen! +3 sterren ★")};
 }
 
+
+function extra(di){
+  const v=V(),p=PLAN[di],replay=!!v.blk[di+"-x"];
+  const mf=__rek.ITEMS.filter(x=>x.topic=="mf"),
+        st=mf.filter(x=>x.kind=="steps"||x.q.length>90),
+        foc=mf.filter(x=>x.fo&&x.fo.some(f=>p.mf.includes(f))&&x.kind!="mc"),
+        sty=__rek.ITEMS.filter(x=>x.topic=="ml"&&x.fo&&x.fo.includes("story"));
+  const a=__rek.pickItems(st,3,false),b=__rek.pickItems(foc,3,false),c=__rek.pickItems(sty,2,false);
+  const seen=new Set(),out=[];[...a,...b,...c].forEach(x=>{if(!seen.has(x.id)){seen.add(x.id);out.push(x)}});
+  CHAIN={di,bi:0,replay,nextLabel(){return "Klaar! Naar Vandaag"},mark(){V().blk[di+"-x"]=1;save()},next(){CHAIN=null;vandaag(di,replay?undefined:"Extra rekenen klaar! Super gedaan. ★")}};
+  const keep=store.mode;store.mode="oefen";
+  try{__rek.begin(out,"v5x-d"+(di+1),false,"oefen")}finally{store.mode=keep}
+}
 // ---------- Paspoort ----------
 function stamp(p,date,on,i){
   const col=["#1f5f8b","#c0392b","#2c7a2c","#c46b00","#6a3d9a","#0b7a75","#b3341f"][i%7],rot=[-6,5,-3,7,-5,4,-2][i%7];

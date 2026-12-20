@@ -30,7 +30,7 @@ css.textContent=`
 .pad button{min-height:62px;font-size:28px;padding:0;border-width:2px}
 .pad button.w2{grid-column:span 3;font-size:20px;min-height:48px}
 .pad.off button{opacity:.45;pointer-events:none}
-#padbox canvas{width:100%;height:230px;background:#fff;border:2px dashed #9db2c2;border-radius:12px;touch-action:none;display:block}
+#padbox canvas{width:100%;height:340px;background:#fff;border:2px dashed #9db2c2;border-radius:12px;touch-action:none;display:block}
 .steplab{font-size:15px;color:#52636f;margin:0 0 4px}
 .optsvg{display:flex;align-items:center;gap:14px}.optsvg b{font-size:24px}
 .hulp{background:#fff8e1;border:2px solid #e0b84a;border-radius:12px;padding:12px 16px;margin-top:12px}
@@ -328,14 +328,14 @@ function advance(){
 // ---------- kladblok ----------
 function wirePad(){
   const btn=q$("#padbtn"),box=q$("#padbox"),cv=q$("#cv");
-  const open=()=>{box.hidden=false;const r=cv.getBoundingClientRect(),d=window.devicePixelRatio||1;cv.width=Math.max(300,r.width*d);cv.height=230*d;const g=cv.getContext("2d");g.scale(d,d);g.lineWidth=3;g.lineCap="round";g.lineJoin="round";g.strokeStyle="#1c2730";
-    if(R.pad){const im=new Image();im.onload=()=>g.drawImage(im,0,0,r.width,230);im.src=R.pad}};
+  const open=()=>{box.hidden=false;const r=cv.getBoundingClientRect(),d=window.devicePixelRatio||1;cv.width=Math.max(300,r.width*d);cv.height=340*d;const g=cv.getContext("2d");g.scale(d,d);g.lineWidth=3;g.lineCap="round";g.lineJoin="round";g.strokeStyle="#1c2730";
+    if(R.pad){const im=new Image();im.onload=()=>g.drawImage(im,0,0,r.width,340);im.src=R.pad}};
   btn.onclick=()=>{if(box.hidden){R.padOpen=true;open()}else{savePad();box.hidden=true;R.padOpen=false}};
   q$("#wis").onclick=()=>{const g=cv.getContext("2d");g.clearRect(0,0,cv.width,cv.height);R.pad=null};
   let down=false,last=null;
   const pos=e=>{const r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
-  cv.addEventListener("pointerdown",e=>{down=true;last=pos(e);cv.setPointerCapture(e.pointerId);const g=cv.getContext("2d");g.beginPath();g.arc(last[0],last[1],1.5,0,7);g.fill();e.preventDefault()});
-  cv.addEventListener("pointermove",e=>{if(!down)return;const p=pos(e),g=cv.getContext("2d");g.beginPath();g.moveTo(last[0],last[1]);g.lineTo(p[0],p[1]);g.stroke();last=p;e.preventDefault()});
+  cv.addEventListener("pointerdown",e=>{if(e.pointerType==="pen")window.__penSeen=true;if(e.pointerType==="touch"&&window.__penSeen)return;down=true;last=pos(e);cv.setPointerCapture(e.pointerId);const g=cv.getContext("2d");g.beginPath();g.arc(last[0],last[1],1.5,0,7);g.fill();e.preventDefault()});
+  cv.addEventListener("pointermove",e=>{if(!down)return;if(e.pointerType==="touch"&&window.__penSeen)return;const p=pos(e),g=cv.getContext("2d");g.beginPath();g.moveTo(last[0],last[1]);g.lineTo(p[0],p[1]);g.stroke();last=p;e.preventDefault()});
   const up=()=>{down=false};cv.addEventListener("pointerup",up);cv.addEventListener("pointercancel",up);
   if(R.padOpen)open();
 }
