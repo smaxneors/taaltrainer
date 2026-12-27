@@ -1,29 +1,39 @@
-// Taaltrainer v5: Vandaag-scherm, dagplan, sterren, reeks, Malta-paspoort, vriendelijke boot (Luzzu) en flitsronde.
+// Taaltrainer v7: Vandaag-scherm, dagplan 28 dec-10 jan, 3 tegels (lezen, taal, rekenen online), Cito-stijl toetsen, fouten-geschiedenis, stempels.
 (function(){
 const PLAN=[
- {d:"zo 20 dec",date:"2026-12-20",place:"Valletta",fact:"Valletta is de hoofdstad van Malta. Het is een van de kleinste hoofdsteden van Europa.",t:"Daalt en stijgt",tip:"Daalt = min, stijgt = plus. Lees het werkwoord.",mf:["sv"],ml:["tijd"],mlT:"Klok en tijd",read:0,tl:["ww8"]},
- {d:"ma 21 dec",date:"2026-12-21",place:"Mdina",fact:"Mdina heet ook wel de Stille Stad. Je mag er bijna geen auto in.",t:"Schaal: kleiner of groter?",tip:"Tekening naar echt: keer. Echt naar tekening: delen.",mf:["sc"],ml:["geld"],mlT:"Geld en wisselgeld",read:null,tl:["ww8","sp6"]},
- {d:"di 22 dec",date:"2026-12-22",place:"Marsaxlokk",fact:"Marsaxlokk is een vissersdorp met kleurige bootjes. Zo'n bootje heet een luzzu.",t:"Afronden met een komma",tip:"Tienden = 1 cijfer achter de komma. Honderdsten = 2.",mf:["af"],ml:["hond"],mlT:"Honderdsten en kommagetallen",read:3,tl:["ww8"]},
- {d:"wo 23 dec",date:"2026-12-23",place:"Blue Grotto",fact:"De Blue Grotto zijn grotten aan de kust. Je bekijkt ze vanuit een bootje.",t:"Procenten",tip:"Naar 100: wat doe je met de noemer, doe je ook met het aantal.",mf:["pc"],ml:["schaal"],mlT:"Schaal en maten",read:null,tl:["ww8","lt6"]},
- {d:"do 24 dec",date:"2026-12-24",place:"Gozo",fact:"Gozo is het tweede eiland van Malta. De Citadella in Victoria ligt hoog op een heuvel.",t:"Eenheden en de komma",tip:"Kilo naar gram: 3 plaatsen. Meter naar cm: 2 plaatsen.",mf:["eh"],ml:["proc"],mlT:"Procenten (eerste kennis)",read:4,tl:["ww8"]},
- {d:"vr 25 dec",date:"2026-12-25",place:"Comino",fact:"Comino is een klein eiland tussen Malta en Gozo. Er wonen heel weinig mensen. De Blue Lagoon is er beroemd.",t:"Verhalen: lees alles",tip:"Onderstreep het werkwoord. Doe alle stappen. Klopt het?",mf:["sv","sc"],ml:["story"],mlT:"Verhaalsommen",read:null,tl:["ww8","sp6"]},
- {d:"za 26 dec",date:"2026-12-26",place:"St. Julian's",fact:"St. Julian's ligt aan de baai. Daar staan veel hotels en je ziet er veel bootjes.",t:"Alles door elkaar",tip:"Van alles een beetje. Controleer elk antwoord.",mf:["sv","sc","af","pc","eh"],ml:["tijd","geld","hond","schaal","proc","story"],mlT:"Alles door elkaar",read:7,tl:["ww8"]}
+ {d:"ma 28 dec",date:"2026-12-28",t:"Lezen, werkwoorden en spelling",tip:"Lees de vraag twee keer en zoek het antwoord in de tekst.",read:0,tl:["ww8","sp6"],rkt:["pc","mf"]},
+ {d:"di 29 dec",date:"2026-12-29",t:"Lezen, werkwoorden en leestekens",tip:"Staat het antwoord in de tekst? Onderstreep het woord.",read:1,tl:["ww8","lt6"],rkt:["pc","sc"]},
+ {d:"wo 30 dec",date:"2026-12-30",t:"Lezen, werkwoorden en woordenschat",tip:"Een moeilijk woord? Lees de zin eromheen nog eens.",read:2,tl:["ww8","wd6"],rkt:["pc","af"]},
+ {d:"do 31 dec",date:"2026-12-31",t:"Lezen, spelling en leestekens",tip:"Welk woord vraagt de vraag? Wie, wat, waarom, hoe?",read:3,tl:["ww8","sp6","lt6"],rkt:["sc","kg"]},
+ {d:"vr 1 jan",date:"2027-01-01",t:"Lezen, werkwoorden en woordenschat",tip:"Lees elk antwoord (A tot D) voordat je kiest.",read:4,tl:["ww8","wd6"],rkt:["pc","gd"]},
+ {d:"za 2 jan",date:"2027-01-02",t:"Leestoets (Cito-stijl)",tip:"Een lange toets: neem de tijd en lees alles twee keer. Je ziet pas aan het eind wat goed was.",read:"tkT0",tl:["ww8","lt6"],rkt:["pc","vr"]},
+ {d:"zo 3 jan",date:"2027-01-03",t:"Mijn fouten opnieuw",tip:"Dit zijn vragen die eerder fout gingen. Nu laat je zien dat je ze kunt!",read:"log",tl:["logtl"],rkt:["sc","af"]},
+ {d:"ma 4 jan",date:"2027-01-04",t:"Lezen, werkwoorden en spelling",tip:"Twee teksten? Welk antwoord hoort bij welke tekst?",read:6,tl:["ww8","sp6"],rkt:["pc","mf"]},
+ {d:"di 5 jan",date:"2027-01-05",t:"Lezen, werkwoorden en leestekens",tip:"Zoek eerst het signaalwoord: omdat, daarom, maar, dus.",read:7,tl:["ww8","lt6"],rkt:["pc","kg"]},
+ {d:"wo 6 jan",date:"2027-01-06",t:"Lezen (fouten) en woordenschat",tip:"Je kent deze vragen al. Nu gaat het goed!",read:"log",tl:["ww8","wd6"],rkt:["sc","gd"]},
+ {d:"do 7 jan",date:"2027-01-07",t:"Taaltoets (Cito-stijl)",tip:"Een toets met alles door elkaar. Lees elke zin goed.",read:5,tl:["tt"],rkt:["pc","vr"]},
+ {d:"vr 8 jan",date:"2027-01-08",t:"Lezen (fouten), spelling en leestekens",tip:"Controleer je antwoord altijd met de tekst.",read:"log",tl:["ww8","sp6","lt6"],rkt:["pc","sc"]},
+ {d:"za 9 jan",date:"2027-01-09",t:"Leestoets 2 (Cito-stijl)",tip:"Een lange toets. Lees alles twee keer en controleer je antwoorden.",read:"tkT1",tl:["ww8","lt6"],rkt:["pc","af"]},
+ {d:"zo 10 jan",date:"2027-01-10",t:"Mijn fouten opnieuw",tip:"Laatste dag! Laat zien wat je nu kunt.",read:"log",tl:["logtl"],rkt:["pc","sc","af"]}
 ];
 const vk=id=>VAKKEN.find(v=>v.id==id);
 const iso=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
-const V=()=>{const v=store.v5=store.v5||{};v.blk=v.blk||{};v.stars=v.stars||0;v.stamps=v.stamps||{};v.streak=v.streak||{n:0,last:""};v.flits=v.flits||{best:0};v.free=v.free||{};return v};
-const autoDay=()=>{const t=iso(new Date());const i=PLAN.findIndex(p=>p.date===t);if(i>=0)return i;return t<PLAN[0].date?0:PLAN.length-1};
-const curDay=()=>{const v=V();return v.sel!=null?v.sel:autoDay()};
+const V=()=>{const v=store.v5=store.v5||{};if(v.plan!==7){v.plan=7;v.blk={};v.st2={};v.sel2=null;v.hist=v.hist||[]}v.hist=v.hist||[];v.blk=v.blk||{};v.stars=v.stars||0;v.st2=v.st2||{};v.streak=v.streak||{n:0,last:""};v.flits=v.flits||{best:0};v.free=v.free||{};v.st2=v.st2||{};v.log=v.log||{c:{},wrong:{}};return v};
+const autoDay=()=>{const t=iso(new Date());const i=PLAN.findIndex(p=>p.date===t);if(i>=0)return i;if(t<PLAN[0].date)return 0;if(t>PLAN[PLAN.length-1].date){const v=V();const j=PLAN.findIndex((q,k)=>!v.st2[k]);return j<0?PLAN.length-1:j}return PLAN.length-1};
+const curDay=()=>{const v=V();return v.sel2!=null?v.sel2:autoDay()};
+const RKNAAM={pc:"procenten",sc:"schaal en maten",af:"schatten en afronden",kg:"kommagetallen",gd:"geld",vr:"voorrang",mf:"mijn fouten",mt:"eenheden"};
 const tileList=di=>{
-  const p=PLAN[di];
-  const rk={id:"rk",titel:"Rekenen",min:10,blocks:["rk"],sub:`Mijn fouten: ${p.t} + Malta-sommen: ${p.mlT}`};
-  const bl=p.read!=null?{id:"bl",titel:"Begrijpend lezen",min:12,blocks:["bl"],sub:`Tekst: ${vk("bl").teksten[p.read].titel} (10 vragen)`}
-                       :{id:"bl",titel:"Lezen (vrij)",min:10,blocks:["free"],sub:"Lees 10 minuten in je eigen boek of stripboek."};
-  const tn=p.tl.map(b=>b=="ww8"?"werkwoordspelling":b=="lt6"?"leestekens":"spelling en dictee").join(" + ");
-  const tl={id:"tl",titel:"Taal",min:p.tl.length*6,blocks:p.tl,sub:tn};
-  return [rk,bl,tl];
+  const p=PLAN[di],r=p.read;
+  let bl;
+  if(r==="log")bl={id:"bl",titel:"Begrijpend lezen",min:15,blocks:["logbl"],sub:"Mijn fouten opnieuw: vragen die eerder fout gingen."};
+  else if(typeof r==="string"&&r.startsWith("tkT"))bl={id:"bl",titel:"Leestoets",min:40,blocks:["tkT"],sub:`${vk("bl").taken[+r.slice(3)].titel} (20 vragen, toets: pas aan het eind zie je de uitslag)`};
+  else bl={id:"bl",titel:"Begrijpend lezen",min:12,blocks:["bl"],sub:`Tekst: ${vk("bl").teksten[r].titel} (${vk("bl").teksten[r].v.length} vragen)`};
+  const nm={ww8:"werkwoordspelling",lt6:"leestekens",sp6:"spelling en dictee",wd6:"woordenschat",logtl:"mijn fouten opnieuw",tt:"taaltoets (40 vragen)"},mn={ww8:6,lt6:5,sp6:5,wd6:4,logtl:10,tt:35};
+  const tl={id:"tl",titel:p.tl[0]=="tt"?"Taaltoets":"Taal",min:p.tl.reduce((a,b)=>a+mn[b],0),blocks:p.tl,sub:p.tl.map(b=>nm[b]).join(" + ")};
+  const rk={id:"rk",titel:"Rekenen online",min:10,blocks:["rk"],sub:"10 sommen op het scherm: "+p.rkt.map(t=>RKNAAM[t]).join(" + ")};
+  return [bl,tl,rk];
 };
-const blkKey=(di,t,bi)=>di+"-"+t.id+"-"+bi;
+const blkKey=(di,t,bi)=>"w"+di+"-"+t.id+"-"+bi;
 const tileDone=(di,t)=>{const v=V();return t.blocks.every((b,i)=>v.blk[blkKey(di,t,i)])};
 
 // ---------- stijl ----------
@@ -62,7 +72,7 @@ document.head.appendChild(css);
 // ---------- Luzzu, de boot ----------
 function luzzu(w){
   w=w||110;
-  return `<svg viewBox="0 0 120 80" width="${w}" role="img" aria-label="Luzzu, de Maltese bootmascotte">
+  return `<svg viewBox="0 0 120 80" width="${w}" role="img" aria-label="Luzzu, de bootmascotte">
    <path d="M6 44 Q60 70 114 38 L104 58 Q60 78 14 60 Z" fill="#f2c230" stroke="#1f5f8b" stroke-width="3" stroke-linejoin="round"/>
    <path d="M10 48 Q60 72 110 42" fill="none" stroke="#c0392b" stroke-width="5"/>
    <path d="M24 44 L24 34 L96 34 L108 40 Q60 62 24 44Z" fill="#1f5f8b"/>
@@ -88,57 +98,57 @@ const FUN={
 window.__fun=FUN;
 
 // ---------- Vandaag ----------
-function chips(){const v=V();return `<div class="chips"><span class="chip"><b>★</b> ${v.stars} sterren</span><span class="chip">Reeks: <b>${v.streak.n}</b> ${v.streak.n==1?"dag":"dagen"}</span><span class="chip">Stempels: <b>${Object.keys(v.stamps).length}</b> van 7</span></div>`}
+function chips(){const v=V();return `<div class="chips"><span class="chip"><b>★</b> ${v.stars} sterren</span><span class="chip">Reeks: <b>${v.streak.n}</b> ${v.streak.n==1?"dag":"dagen"}</span><span class="chip">Stempels: <b>${Object.keys(v.st2).length}</b> van ${PLAN.length}</span></div>`}
 function vandaag(di,msg){
   CHAIN=null;if(window.speechSynthesis)speechSynthesis.cancel();
   const v=V(),cur=di!=null?di:curDay(),p=PLAN[cur],tiles=tileList(cur);
-  const nd=tiles.filter(t=>tileDone(cur,t)).length,all=nd==3;
-  const dm=[`Goedemorgen! Op reis met Neel: dag ${cur+1}, ${p.place}. Kies een tegel.`,`Mooi begin! Nog ${3-nd} tegels te gaan.`,`Bijna klaar! Nog 1 tegel.`,`Dagtaak klaar! Je krijgt je stempel. :)`][nd];
+  const nd=tiles.filter(t=>tileDone(cur,t)).length,all=nd==tiles.length;
+  const dm=[`Goedemorgen! Dag ${cur+1}. Kies een tegel.`,`Mooi begin! Nog ${tiles.length-nd} tegels te gaan.`,`Bijna klaar! Nog 1 tegel.`,`Dagtaak klaar! Je krijgt je stempel. :)`][Math.min(nd,3)];
   app.innerHTML=`<h1>Vandaag</h1>${chips()}
-   <div class="days">${PLAN.map((q,i)=>`<button data-d="${i}" class="${i==cur?"on":""} ${v.stamps[i]?"st":""}">${i+1}${v.stamps[i]?" ✓":""}</button>`).join("")}</div>
-   <div class="mascot">${luzzu(110)}<div class="say"><b>Dag ${cur+1} van 7 · ${esc(p.d)} · ${esc(p.place)}</b><br>${esc(dm)}<br><span class="small">${esc(p.fact)}</span></div></div>
+   <div class="days">${PLAN.map((q,i)=>`<button data-d="${i}" class="${i==cur?"on":""} ${v.st2[i]?"st":""}">${i+1}${v.st2[i]?" ✓":""}</button>`).join("")}</div>
+   <div class="mascot">${luzzu(110)}<div class="say"><b>Dag ${cur+1} van ${PLAN.length} · ${esc(p.d)} · ${esc(p.t)}</b><br>${esc(dm)}</div></div>
    ${msg?`<div class="party"><b>${esc(msg)}</b></div>`:""}
    <div class="tiles">${tiles.map((t,k)=>{const d=tileDone(cur,t),bn=t.blocks.filter((b,i)=>v.blk[blkKey(cur,t,i)]).length;
      return `<div class="tile ${d?"done":""}"><h2>${d?"✓ ":""}${esc(t.titel)}</h2><span class="min">± ${t.min} minuten</span><div class="sub">${esc(t.sub)}</div>
        <button class="main" data-t="${k}">${d?"Nog een keer":bn?"Verder":"Start"}</button></div>`}).join("")}</div>
-   <div class="tile ${v.blk[cur+"-x"]?"done":""}" style="min-height:0;margin-bottom:14px"><h2>${v.blk[cur+"-x"]?"✓ ":""}Extra rekenen <span class="min">(mag, hoeft niet) ± 10 minuten</span></h2><div class="sub">Meer verhaalsommen en sommen van jouw foutenlijst. Gebruik het kladblok met de Pencil. Je krijgt er extra sterren voor.</div><button class="main" id="xr">${v.blk[cur+"-x"]?"Nog een keer":"Start extra rekenen"}</button></div>
    <div class="card"><b>Tip van vandaag</b><br>${esc(p.tip)}</div>
-   <div class="row"><button data-x="flits" ${all?"":'style="opacity:.75"'}>Bonus: flitsronde (60 seconden)${all?"":" · eerst de 3 tegels"}</button><button data-x="pas">Mijn Malta-paspoort</button><button data-x="alle">Alle onderdelen</button></div>
+   <div class="row"><button data-x="flits" ${all?"":'style="opacity:.75"'}>Bonus: flitsronde (60 seconden)${all?"":" · eerst de 3 tegels"}</button><button data-x="pas">Mijn stempels</button><button data-x="zwak">Mijn zwakke plekken</button><button data-x="hist">Mijn geschiedenis</button><button data-x="alle">Alle onderdelen</button></div>
    <p class="small">Wil je een andere dag doen? Tik op een nummer hierboven.</p>`;
-  app.querySelectorAll("[data-d]").forEach(b=>b.onclick=()=>{V().sel=+b.dataset.d;save();vandaag()});
-  const xr=app.querySelector("#xr");if(xr)xr.onclick=()=>extra(cur);
+  app.querySelectorAll("[data-d]").forEach(b=>b.onclick=()=>{V().sel2=+b.dataset.d;save();vandaag()});
   app.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>startTile(cur,+b.dataset.t));
-  app.querySelectorAll("[data-x]").forEach(b=>b.onclick=()=>{const x=b.dataset.x;if(x=="flits")flitsIntro(cur);else if(x=="pas")paspoort(cur);else home()});
+  app.querySelectorAll("[data-x]").forEach(b=>b.onclick=()=>{const x=b.dataset.x;if(x=="flits")flitsIntro(cur);else if(x=="pas")paspoort(cur);else if(x=="zwak")zwak(cur);else if(x=="hist")historie(cur);else home()});
   window.scrollTo(0,0);
 }
 function complete(di){
   const v=V(),tiles=tileList(di);
-  if(!tiles.every(t=>tileDone(di,t))||v.stamps[di])return null;
-  const t=iso(new Date());v.stamps[di]=t;
+  if(!tiles.every(t=>tileDone(di,t))||v.st2[di])return null;
+  const t=iso(new Date());v.st2[di]=t;
   const y=new Date();y.setDate(y.getDate()-1);
   if(v.streak.last===iso(y))v.streak.n++;else if(v.streak.last!==t)v.streak.n=1;
   v.streak.last=t;v.stars+=5;save();
-  return `Dagtaak klaar! Je hebt een stempel voor ${PLAN[di].place} en 5 bonussterren. ★`;
+  return `Dagtaak klaar! Je hebt een stempel voor dag ${di+1} en 5 bonussterren. ★`;
 }
 function runBlock(di,t,bi){
   const b=t.blocks[bi],p=PLAN[di],keep=store.mode;store.mode="oefen";
   try{
-    if(b=="rk"){
-      const pool=__rek.ITEMS.filter(x=>x.topic=="mf"&&x.fo&&x.fo.some(f=>p.mf.includes(f)));
-      const mal=__rek.ITEMS.filter(x=>(x.topic=="ml"||x.topic=="p0")&&x.fo&&x.fo.some(f=>p.ml.includes(f)));
-      const a=__rek.pickItems(pool,p.mf.length>2?6:5,false),c=__rek.pickItems(mal,p.mf.length>2?6:5,false);
-      const out=[],A=[...a],C=[...c];while(A.length||C.length){if(A.length)out.push(A.shift());if(C.length)out.push(C.shift())}
-      __rek.begin(out,"v5-d"+(di+1),false,"oefen");
-    }else if(b=="ww8")start(vk("ww"),round(vk("ww")).slice(0,8),"ww");
+    if(b=="ww8")start(vk("ww"),round(vk("ww")).slice(0,8),"ww");
     else if(b=="lt6")start(vk("lt"),round(vk("lt")).slice(0,6),"lt");
     else if(b=="sp6")start(vk("sp"),round(vk("sp")).slice(0,6),"sp");
+    else if(b=="wd6")start(vk("wd"),round(vk("wd")).slice(0,6),"wd");
+    else if(b=="tt"){store.mode="toets";const it=shuffle([...round(vk("ww")).slice(0,10),...round(vk("sp")).slice(0,10),...round(vk("lt")).slice(0,10),...round(vk("wd")).slice(0,10)]);start(vk("ww"),it,"taaltoets-"+(di+1))}
     else if(b=="bl"){const i=p.read;start(vk("bl"),withText(vk("bl").teksten[i]),"bl"+i)}
+    else if(b=="tkT"){store.mode="toets";const k=vk("bl").taken[+p.read.slice(3)];start(vk("bl"),k.delen.flatMap(withText),k.id)}
+    else if(b=="logbl")logRound("bl");
+    else if(b=="logtl")logRound("tl");
+    else if(b=="rk"){
+      const pool=__rek.ITEMS.filter(x=>p.rkt.includes(x.topic)&&x.kind!="steps");
+      __rek.begin(__rek.pickItems(pool,10,true),"v7-d"+(di+1),false,"oefen");
+    }
   }finally{store.mode=keep}
 }
-const blabel=(b,p)=>b=="rk"?"Rekenen":b=="ww8"?"Werkwoordspelling":b=="lt6"?"Leestekens":b=="sp6"?"Spelling en dictee":"Begrijpend lezen";
+const blabel=(b,p)=>({ww8:"Werkwoordspelling",lt6:"Leestekens",sp6:"Spelling en dictee",wd6:"Woordenschat",logtl:"Mijn fouten",bl:"Begrijpend lezen",tkT:"Leestoets",tt:"Taaltoets",rk:"Rekenen online",logbl:"Begrijpend lezen"})[b]||"Verder";
 function startTile(di,k){
   const t=tileList(di)[k],v=V(),p=PLAN[di];
-  if(t.blocks[0]=="free")return freeRead(di,t);
   const replay=tileDone(di,t);
   if(replay)t.blocks.forEach((b,i)=>delete v.blk[blkKey(di,t,i)]);
   let bi=t.blocks.findIndex((b,i)=>!v.blk[blkKey(di,t,i)]);if(bi<0)bi=0;
@@ -149,47 +159,106 @@ function startTile(di,k){
   };
   runBlock(di,t,bi);
 }
-function freeRead(di,t){
-  const v=V(),k=blkKey(di,t,0);
-  app.innerHTML=`<div class="row"><button id="back">Terug</button></div><h1>Vrij lezen</h1>
-   <div class="mascot">${luzzu(100)}<div class="say">Pak je eigen boek of stripboek en lees 10 minuten. Het hoeft geen schoolboek te zijn. Een strip telt ook!</div></div>
-   <div class="card"><div class="row"><button class="main" id="t10">Start 10 minuten</button><span id="tm" style="font-size:30px"></span></div>
-   <p class="small">Als de tijd om is, druk je op Klaar. Vertel daarna aan papa of mama in 1 zin waar het over ging.</p></div>
-   <div class="row"><button class="main" id="done">Ik heb 10 minuten gelezen</button></div>`;
-  let iv=null;
-  $("#back").onclick=()=>{clearInterval(iv);vandaag(di)};
-  $("#t10").onclick=()=>{clearInterval(iv);let s=600;const upd=()=>{$("#tm").textContent=String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0")};upd();iv=setInterval(()=>{s--;upd();if(s<=0){clearInterval(iv);$("#tm").textContent="Tijd om!"}},1000)};
-  $("#done").onclick=()=>{clearInterval(iv);if(!v.blk[k]){v.stars+=3}v.blk[k]=1;save();vandaag(di,complete(di)||"Lekker gelezen! +3 sterren ★")};
+// ---------- Logboek: fouten opslaan en zwakke plekken ----------
+const VAKNAAM={ww:"Werkwoordspelling",sp:"Spelling en dictee",lt:"Leestekens",wd:"Woordenschat",bl:"Begrijpend lezen",rk:"Rekenen online"};
+function hist(vak,cat,q,given,right,ok,id){
+  try{const v=V();v.hist.push({t:Date.now(),v:vak,c:cat||"?",q:String(q||"").slice(0,160),g:String(given==null?"":given).slice(0,60),r:String(right==null?"":right).slice(0,60),ok:ok?1:0,id:id||""});
+    if(v.hist.length>3000)v.hist.splice(0,v.hist.length-3000);save()}catch(e){}
 }
-
-
-function extra(di){
-  const v=V(),p=PLAN[di],replay=!!v.blk[di+"-x"];
-  const mf=__rek.ITEMS.filter(x=>x.topic=="mf"),
-        st=mf.filter(x=>x.kind=="steps"||x.q.length>90),
-        foc=mf.filter(x=>x.fo&&x.fo.some(f=>p.mf.includes(f))&&x.kind!="mc"),
-        sty=__rek.ITEMS.filter(x=>x.topic=="ml"&&x.fo&&x.fo.includes("story"));
-  const a=__rek.pickItems(st,3,false),b=__rek.pickItems(foc,3,false),c=__rek.pickItems(sty,2,false);
-  const seen=new Set(),out=[];[...a,...b,...c].forEach(x=>{if(!seen.has(x.id)){seen.add(x.id);out.push(x)}});
-  CHAIN={di,bi:0,replay,nextLabel(){return "Klaar! Naar Vandaag"},mark(){V().blk[di+"-x"]=1;save()},next(){CHAIN=null;vandaag(di,replay?undefined:"Extra rekenen klaar! Super gedaan. ★")}};
-  const keep=store.mode;store.mode="oefen";
-  try{__rek.begin(out,"v5x-d"+(di+1),false,"oefen")}finally{store.mode=keep}
+function logAnswer(vid,x,answer,right,ok){
+  try{
+    const src=x.src||x,k=key(src),ix=itemIndex()[k];
+    if(ix)vid=ix.vid;
+    const L=V().log,c=vid+"|"+(x.c||"?");
+    const e=L.c[c]=L.c[c]||[0,0];e[1]++;if(ok)e[0]++;
+    if(ok){delete L.wrong[k]}else{L.wrong[k]={v:vid,c:x.c||"?",ts:Date.now(),n:((L.wrong[k]&&L.wrong[k].n)||0)+1}}
+    save();
+    hist(vid,x.c,(x.text&&x.text.titel?"["+x.text.titel+"] ":"")+x.q,answer,right,ok,k);
+  }catch(e){}
+}
+let _idx=null;
+function itemIndex(){
+  if(_idx)return _idx;_idx={};
+  ["ww","sp","lt","wd"].forEach(id=>{(vk(id).items||[]).forEach(x=>{_idx[key(x)]={vid:id,x}})});
+  const bl=vk("bl"),texts=[...bl.teksten,...bl.taken.flatMap(t=>t.delen)];
+  texts.forEach(t=>t.v.forEach(x=>{const y=Object.assign({},x,{text:t});_idx[key(y)]={vid:"bl",x:y}}));
+  return _idx;
+}
+function wrongItems(group){
+  const L=V().log,ix=itemIndex();
+  return Object.keys(L.wrong).map(k=>({k,m:L.wrong[k],it:ix[k]})).filter(o=>o.it&&(group=="bl"?o.it.vid=="bl":group=="tl"?o.it.vid!="bl":true)).sort((a,b)=>b.m.n-a.m.n||a.m.ts-b.m.ts);
+}
+function logRound(group,n){
+  n=n||(group=="bl"?10:10);
+  const w=wrongItems(group).slice(0,n);
+  let items=w.map(o=>o.it.x);
+  if(items.length<n){
+    const ix=itemIndex(),have=new Set(w.map(o=>o.k));
+    const pool=shuffle(Object.entries(ix).filter(([k,o])=>!have.has(k)&&(group=="bl"?o.vid=="bl":o.vid!="bl")).map(([k,o])=>o.x));
+    items=items.concat(pool.slice(0,n-items.length));
+  }
+  const v=vk(group=="bl"?"bl":"ww");
+  start(v,shuffle(items),"log-"+group);
+}
+function zwak(back){
+  const L=V().log,rows=Object.entries(L.c).filter(([k,e])=>e[1]>=3).map(([k,e])=>({vid:k.split("|")[0],c:k.split("|").slice(1).join("|"),g:e[0],t:e[1],p:e[0]/e[1]})).sort((a,b)=>a.p-b.p);
+  const wb=wrongItems("bl").length,wt=wrongItems("tl").length;
+  const rowHtml=r=>`<div class="card" style="margin:6px 0"><b>${esc(VAKNAAM[r.vid])}: ${esc(r.c)}</b><br>${r.g} van ${r.t} goed (${Math.round(r.p*100)}%)<div class="timer"><i style="width:${Math.round(r.p*100)}%;background:${r.p<0.7?"#b3341f":r.p<0.85?"#c46b00":"#2c7a2c"}"></i></div>${r.p<0.7?"<span class=\"small\"><b>Hier mag je extra op oefenen.</b></span>":""}</div>`;
+  app.innerHTML=`<div class="row"><button id="back">Terug</button></div><h1>Mijn zwakke plekken</h1>
+   <div class="mascot">${luzzu(90)}<div class="say">Hier zie je waar je het meest oefent en wat nog moeilijk is. Een fout is niet erg: zo leer je het! :)</div></div>
+   <div class="row"><button class="main" id="rb" ${wb?"":"disabled"}>Oefen mijn fouten: lezen (${wb})</button><button class="main" id="rt" ${wt?"":"disabled"}>Oefen mijn fouten: taal (${wt})</button></div>
+   <h2>Per soort vraag (van zwak naar sterk)</h2>
+   ${rows.length?rows.map(rowHtml).join(""):"<p>Nog te weinig antwoorden. Doe een paar dagen de tegels en kom dan terug.</p>"}`;
+  $("#back").onclick=()=>vandaag(back);
+  const rb=$("#rb");if(rb)rb.onclick=()=>{CHAIN=null;logRound("bl")};
+  const rt=$("#rt");if(rt)rt.onclick=()=>{CHAIN=null;logRound("tl")};
+  window.scrollTo(0,0);
+}
+// ---------- Geschiedenis: alle antwoorden bewaard, zodat we fouten kunnen analyseren ----------
+const dstr=t=>iso(new Date(t));
+function historie(back){
+  const H=V().hist,n=H.length,bad=H.filter(h=>!h.ok);
+  const by=(f)=>{const m={};H.forEach(h=>{const k=f(h);const e=m[k]=m[k]||[0,0];e[1]++;if(h.ok)e[0]++});return m};
+  const days=by(h=>dstr(h.t)),vak=by(h=>h.v),cat=by(h=>(VAKNAAM[h.v]||h.v)+": "+h.c);
+  const pct=e=>Math.round(100*e[0]/e[1]);
+  const catRows=Object.entries(cat).filter(([k,e])=>e[1]>=3).sort((a,b)=>pct(a[1])-pct(b[1])).slice(0,12);
+  const txt=()=>{
+    let t=`Taaltrainer geschiedenis (${n} antwoorden, ${bad.length} fout)\n\nPER DAG (goed/totaal):\n`;
+    Object.keys(days).sort().forEach(d=>t+=`${d}: ${days[d][0]}/${days[d][1]}\n`);
+    t+="\nPER ONDERDEEL:\n";Object.entries(vak).forEach(([k,e])=>t+=`${VAKNAAM[k]||k}: ${e[0]}/${e[1]} (${pct(e)}%)\n`);
+    t+="\nPER SOORT (zwakste eerst):\n";Object.entries(cat).filter(([k,e])=>e[1]>=3).sort((a,b)=>pct(a[1])-pct(b[1])).forEach(([k,e])=>t+=`${k}: ${e[0]}/${e[1]} (${pct(e)}%)\n`);
+    t+="\nALLE FOUTEN (nieuwste eerst):\n";bad.slice().reverse().forEach(h=>t+=`${dstr(h.t)} | ${VAKNAAM[h.v]||h.v} | ${h.c} | ${h.q} | gegeven: ${h.g} | goed: ${h.r}\n`);
+    return t;
+  };
+  const row=(k,e)=>`<tr><td>${esc(k)}</td><td>${e[0]}/${e[1]}</td><td>${pct(e)}%</td></tr>`;
+  app.innerHTML=`<div class="row"><button id="back">Terug</button></div><h1>Mijn geschiedenis</h1>
+   <p class="small">Hier bewaart de app alle antwoorden (ook de foute), zodat je ouder kan zien wat lastig blijft. ${n} antwoorden bewaard.</p>
+   <div class="card"><b>Per dag</b><table>${Object.keys(days).sort().reverse().slice(0,14).map(d=>row(d,days[d])).join("")||"<tr><td>Nog niets gedaan.</td></tr>"}</table></div>
+   <div class="card"><b>Per onderdeel</b><table>${Object.entries(vak).map(([k,e])=>row(VAKNAAM[k]||k,e)).join("")}</table></div>
+   <div class="card"><b>Zwakste soorten vragen</b><table>${catRows.map(([k,e])=>row(k,e)).join("")||"<tr><td>Nog te weinig antwoorden.</td></tr>"}</table></div>
+   <div class="card"><b>Laatste fouten</b>${bad.slice(-15).reverse().map(h=>`<p class="small">${dstr(h.t)} · ${esc(VAKNAAM[h.v]||h.v)} · ${esc(h.c)}<br>${esc(h.q)}<br>Jij: ${esc(h.g)} · Goed: <b>${esc(h.r)}</b></p>`).join("")||"<p>Nog geen fouten bewaard.</p>"}</div>
+   <div class="card"><b>Voor je ouder: kopieer alles</b><p class="small">Tik op de knop en plak de tekst in een gesprek met Claude.</p><button class="main" id="cp">Kopieer geschiedenis</button> <span id="cpm" class="small"></span><textarea id="cpt" readonly style="width:100%;height:120px;margin-top:8px;font-size:13px"></textarea></div>`;
+  $("#back").onclick=()=>vandaag(back);
+  const ta=$("#cpt");ta.value=txt();
+  $("#cp").onclick=()=>{ta.select();ta.setSelectionRange(0,ta.value.length);let ok=false;try{ok=document.execCommand("copy")}catch(e){}
+    if(!ok&&navigator.clipboard)navigator.clipboard.writeText(ta.value).then(()=>{$("#cpm").textContent="Gekopieerd!"},()=>{});else $("#cpm").textContent=ok?"Gekopieerd!":"Selecteer de tekst hieronder en kopieer.";};
+  window.scrollTo(0,0);
 }
 // ---------- Paspoort ----------
 function stamp(p,date,on,i){
   const col=["#1f5f8b","#c0392b","#2c7a2c","#c46b00","#6a3d9a","#0b7a75","#b3341f"][i%7],rot=[-6,5,-3,7,-5,4,-2][i%7];
   if(!on)return `<svg viewBox="0 0 140 140" width="130"><circle cx="70" cy="70" r="58" fill="none" stroke="#cdd8e0" stroke-width="3" stroke-dasharray="6 6"/><text x="70" y="78" text-anchor="middle" font-family="Verdana" font-size="22" fill="#cdd8e0">${i+1}</text></svg>`;
   return `<svg viewBox="0 0 140 140" width="130" transform="rotate(${rot})"><circle cx="70" cy="70" r="62" fill="none" stroke="${col}" stroke-width="4"/><circle cx="70" cy="70" r="52" fill="none" stroke="${col}" stroke-width="2"/>
-   <text x="70" y="52" text-anchor="middle" font-family="Verdana" font-size="11" fill="${col}">MALTA</text>
+   <text x="70" y="52" text-anchor="middle" font-family="Verdana" font-size="11" fill="${col}">DAG ${i+1}</text>
    <text x="70" y="76" text-anchor="middle" font-family="Verdana" font-size="${p.length>9?15:19}" font-weight="bold" fill="${col}">${esc(p)}</text>
    <text x="70" y="98" text-anchor="middle" font-family="Verdana" font-size="12" fill="${col}">${esc(date)}</text>
    <text x="70" y="114" text-anchor="middle" font-family="Verdana" font-size="14" fill="${col}">★ ★ ★</text></svg>`;
 }
 function paspoort(back){
   const v=V();
-  app.innerHTML=`<div class="row"><button id="back">Terug</button></div><h1>Mijn Malta-paspoort</h1>${chips()}
+  app.innerHTML=`<div class="row"><button id="back">Terug</button></div><h1>Mijn stempels</h1>${chips()}
    <p class="small">Maak elke dag de 3 tegels af en je krijgt een stempel.</p>
-   <div class="stampgrid">${PLAN.map((p,i)=>`<div class="stampcard ${v.stamps[i]?"got":""}">${stamp(p.place,v.stamps[i]?v.stamps[i].slice(8)+"-"+v.stamps[i].slice(5,7):"",!!v.stamps[i],i)}<br><b>${esc(p.place)}</b><div class="fact">${v.stamps[i]?esc(p.fact):"Nog geen stempel. Doe dag "+(i+1)+"."}</div></div>`).join("")}</div>`;
+   <div class="stampgrid">${PLAN.map((p,i)=>`<div class="stampcard ${v.st2[i]?"got":""}">${stamp(p.d.split(" ").slice(1).join(" "),v.st2[i]?v.st2[i].slice(8)+"-"+v.st2[i].slice(5,7):"",!!v.st2[i],i)}<br><b>${esc(p.t)}</b><div class="fact">${v.st2[i]?"Gedaan! ★":"Nog geen stempel. Doe dag "+(i+1)+"."}</div></div>`).join("")}</div>`;
   $("#back").onclick=()=>vandaag(back);window.scrollTo(0,0);
 }
 
@@ -246,5 +315,5 @@ function flits(back){
   show();
   iv=setInterval(()=>{left--;$("#bar").style.width=(left/60*100)+"%";if(left<=0)end()},1000);
 }
-window.__v5={vandaag,PLAN,flitsQ,tileList,V,complete,curDay};
+window.__v5={hist,historie,log:logAnswer,zwak,wrongItems,logRound,vandaag,PLAN,flitsQ,tileList,V,complete,curDay};
 })();

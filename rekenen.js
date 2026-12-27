@@ -1,12 +1,15 @@
 // Rekenen-onderdeel van de Taaltrainer. Gegevens staan in rekdata.js (gemaakt door gen/build.py).
 // ZET DIT OP true ZODRA DE KLAS BIJ PROCENTEN, INHOUD, GEMIDDELDE, SCHAAL 1 : 25 000 EN BOUWPLATEN IS:
 const REK_LATER=false;
+// Procenten zijn nu aan de beurt (blz. 162-176). Korting/uitverkoop (blz. 252+) en "x van y naar procent" (blz. 196+) horen er nog niet bij.
+const PC_OK=new Set(["pc001","pc002","pc003","pc004","pc005","pc006","pc011","pc012","pc013"]);
+const BAN=/^(mf01[89]|mf020|mf06[4-9]|mf07[0-3])$/;
 
 (function(){
-const TOPICS=REK.topics.filter(t=>REK_LATER||!t.later);
+const TOPICS=REK.topics.filter(t=>REK_LATER||!t.later||t.id==="pc");
 const LATERIDS=new Set(REK.topics.filter(t=>t.later).map(t=>t.id));
 const NAME=Object.fromEntries(REK.topics.map(t=>[t.id,t.naam]));
-const ITEMS=REK.items.filter(i=>REK_LATER||!LATERIDS.has(i.topic));
+const ITEMS=REK.items.filter(i=>!BAN.test(i.id)&&(REK_LATER||!LATERIDS.has(i.topic)||(i.topic==="pc"&&(PC_OK.has(i.id)||/^pc1\d\d$/.test(i.id)))));
 const LENS=[[5,8],[10,12],[15,18]];
 let R=null;
 const q$=s=>app.querySelector(s);
@@ -299,6 +302,7 @@ function verify(){
   const shown=u.kind==="mc"?(typeof u.o[0]==="object"?"plaatje "+"ABCD"[c.sel]:u.o[u._ord[c.sel]]):ans;
   const right=u.kind==="mc"?(typeof u.o[0]==="object"?"plaatje "+"ABCD"[u._ci]:u.o[0]):(u.a+(u.unit&&u.unit!=="€"&&!String(u.a).includes("€")?" "+u.unit:""));
   const rec={u,ok:r.ok,shown,right,note:r.note,bad:r.bad,chk:!!u.chk};
+  try{if(window.__v5&&__v5.hist&&!R.long)__v5.hist("rk",x.topic||u.topic||"?",String(u.q||x.q||"").replace(/\{(\d+)\/(\d+)\}/g,"$1/$2"),shown,right,r.ok,x.id)}catch(e){}
   c.rec=rec;
   if(R.mode==="toets"){return advance()}
   document.onkeydown=null;

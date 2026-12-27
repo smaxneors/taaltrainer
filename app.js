@@ -21,7 +21,7 @@ function home(){
    <button data-m="toets" class="${store.mode=="toets"?"on":""}">Toets</button></div>
   <p class="small">${store.mode=="oefen"?"Oefenen: na elke vraag zie je of het goed is en waarom.":"Toets: je ziet pas aan het eind wat goed en fout was."}</p>
   <h2>Wat wil je oefenen?</h2><div class="grid">${VAKKEN.map(v=>`<button class="main" data-v="${v.id}">${v.naam}${store.best[v.id]?`<br><small>Laatste keer: ${store.best[v.id]}</small>`:""}</button>`).join("")}</div>
-  <p class="small" id="off">${offline}</p><p class="small">Versie 5 (Malta: dagplan en spelletjes)</p>`;
+  <p class="small" id="off">${offline}</p><p class="small">Versie 7 (dagplan 28 dec tot 10 jan)</p>`;
   app.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{store.mode=b.dataset.m;save();home()});
   app.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>{const v=VAKKEN.find(v=>v.id==b.dataset.v);v.run?v.run(v):v.teksten?texts(v):start(v,round(v))});
   const vd=$("#vd");if(vd)vd.onclick=()=>__v5.vandaag();
@@ -80,7 +80,7 @@ function show(){
     if(checked)return next();
     const right=x.opts?(x.ans||x.o[0]):x.a[0];
     const ok=x.opts?answer===right:x.a.some(a=>norm(a)==norm(answer));
-    S.res.push({x,answer,right,ok});store.seen[key(x.src)]=ok?1:0;save();
+    S.res.push({x,answer,right,ok});store.seen[key(x.src)]=ok?1:0;save();if(window.__v5&&__v5.log)__v5.log(S.v.id,x,answer,right,ok);
     if(S.mode=="toets")return next();
     checked=true;
     app.querySelectorAll("[data-o]").forEach(b=>{b.disabled=true;b.classList.remove("on");const o=x.opts[+b.dataset.o];if(o===right)b.classList.add("good");else if(o===answer)b.classList.add("bad")});
