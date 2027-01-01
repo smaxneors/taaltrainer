@@ -10,6 +10,18 @@ const TOPICS=REK.topics.filter(t=>REK_LATER||!t.later||t.id==="pc");
 const LATERIDS=new Set(REK.topics.filter(t=>t.later).map(t=>t.id));
 const NAME=Object.fromEntries(REK.topics.map(t=>[t.id,t.naam]));
 const ITEMS=REK.items.filter(i=>!BAN.test(i.id)&&(REK_LATER||!LATERIDS.has(i.topic)||(i.topic==="pc"&&(PC_OK.has(i.id)||/^pc1\d\d$/.test(i.id)))));
+// v8.1: bij "echt naar tekening" vragen: uitleg bij de twee fouten die Neel maakt (alleen omrekenen naar cm, of keer de schaal)
+ITEMS.forEach(it=>{
+  if(it.kind!=="num"||it.bad)return;
+  const q0=String(it.q),t=q0.match(/Op de tekening is een tuin ([\d,]+) cm breed\. De schaal is 1 ?: ?(\d+)/);
+  if(t){const c=+t[1].replace(",","."),N=+t[2],f=x=>Math.round(x*1000)+"/1000";
+    it.bad=[{v:f(c*N),m:"Dit is het aantal cm in het echt. De vraag is in meter: deel nog door 100."},{v:f(c/N),m:"Je hebt gedeeld. Van tekening naar echt vermenigvuldig je: het echt is groter dan de tekening."}];return}
+  const q=String(it.q),m=q.match(/schaal 1 ?: ?(\d+)/),e=q.match(/in het echt ([\d,]+) ?(meter|m|cm)\b/);
+  if(!m||!e||!/op de tekening/.test(q))return;
+  const N=+m[1],val=+e[1].replace(",","."),cm=e[2]==="cm"?val:val*100,fr=x=>Math.round(x*1000)+"/1000";
+  it.bad=[{v:fr(cm),m:"Dit is de echte lengte in cm. Je moet nog delen door "+N+": de tekening is kleiner dan het echt."},
+          {v:fr(val*N),m:"Je hebt vermenigvuldigd. Van echt naar tekening deel je: de tekening is kleiner dan het echt."}];
+});
 const LENS=[[5,8],[10,12],[15,18]];
 let R=null;
 const q$=s=>app.querySelector(s);
@@ -57,6 +69,7 @@ function parseNum(s){
   let m;
   if(m=s.match(/^(-?)(\d+)\s+(\d+)\s*\/\s*(\d+)$/)){const w=+m[2],n=+m[3],d=+m[4];if(!d)return null;const sg=m[1]?-1:1;return{n:sg*(w*d+n),d,form:"mixed",red:gcd(n,d)===1&&n<d}}
   if(m=s.match(/^(-?\d+)\s*\/\s*(\d+)$/)){const n=+m[1],d=+m[2];if(!d)return null;return{n,d,form:"frac",red:gcd(n,d)===1}}
+  s=s.replace(/[.,]\s*$/,"");
   let t=s.replace(/\s+/g,"");
   if(/^\d{1,3}(\.\d{3})+$/.test(t))t=t.replace(/\./g,"");
   t=t.replace(",",".");
@@ -85,11 +98,12 @@ function checkUnit(u,ans){
     }
     return{ok:false};
   }
-  if(u.dec!=null){const s=String(ans).trim().replace(".",",");const dg=s.includes(",")?s.split(",")[1].length:0;
-    if(dg!==u.dec)return{ok:false,note:"Het getal klopt, maar je moet het precies afronden op "+(u.dec==1?"tienden: 1 cijfer achter de komma":"honderdsten: 2 cijfers achter de komma")+"."}}
+  let tip=null;
+  if(u.dec!=null){const s2=String(ans).trim().replace(".",",");const dg=s2.includes(",")?s2.split(",")[1].length:0;
+    if(dg!==u.dec)tip="Goed! Let op: op "+(u.dec==1?"tienden":"honderdsten")+" schrijf je "+u.dec+" cijfer"+(u.dec==1?"":"s")+" achter de komma: "+u.a+"."}
   if(u.req==="mixed"&&p.form!=="mixed"&&!(p.form==="int"))return{ok:false,note:"Dat is hetzelfde getal, maar schrijf het als gemengd getal (met hele en een breuk)."};
   if(u.simp&&(p.form==="frac"||p.form==="mixed")&&!p.red)return{ok:false,note:"Bijna! Het getal klopt, maar de breuk kan nog korter. Maak hem zo klein mogelijk."};
-  return{ok:true};
+  return{ok:true,tip};
 }
 
 // ---------- plaatjes ----------
@@ -301,7 +315,7 @@ function verify(){
   c.checked=true;c.ok=r.ok;
   const shown=u.kind==="mc"?(typeof u.o[0]==="object"?"plaatje "+"ABCD"[c.sel]:u.o[u._ord[c.sel]]):ans;
   const right=u.kind==="mc"?(typeof u.o[0]==="object"?"plaatje "+"ABCD"[u._ci]:u.o[0]):(u.a+(u.unit&&u.unit!=="€"&&!String(u.a).includes("€")?" "+u.unit:""));
-  const rec={u,ok:r.ok,shown,right,note:r.note,bad:r.bad,chk:!!u.chk};
+  const rec={u,ok:r.ok,shown,right,note:r.note,bad:r.bad,tip:r.tip,chk:!!u.chk};
   try{if(window.__v5&&__v5.hist&&!R.long)__v5.hist("rk",x.topic||u.topic||"?",String(u.q||x.q||"").replace(/\{(\d+)\/(\d+)\}/g,"$1/$2"),shown,right,r.ok,x.id)}catch(e){}
   c.rec=rec;
   if(R.mode==="toets"){return advance()}
@@ -309,7 +323,7 @@ function verify(){
   const pd=q$("#pad");if(pd)pd.classList.add("off");
   const an=q$("#ans");if(an)an.classList.add("ro");
   if(u.kind==="mc")app.querySelectorAll("[data-o]").forEach(b=>{b.disabled=true;b.classList.remove("on");const k=+b.dataset.o;if(k===u._ci)b.classList.add("good");else if(k===c.sel)b.classList.add("bad")});
-  q$("#fb").innerHTML=`<div class="fb ${r.ok?"good":"bad"}"><b>${r.ok?(window.__fun?__fun.good():"Goed gedaan! :)"):(r.note?"Bijna!":"Nog niet goed.")}</b>${r.ok?"":`${r.note?`<br>${esc(r.note)}`:""}<br>Jouw antwoord: ${u.kind==="mc"&&typeof u.o[0]!=="object"?rich(shown):esc(shown)}<br>Goed antwoord: <b>${u.kind==="mc"&&typeof u.o[0]!=="object"?rich(right):esc(right)}</b>${r.bad?`<br><b>Let op:</b> ${esc(r.bad)}`:""}`}<br>Waarom: ${rich(u.w||x.w)}</div>`;
+  q$("#fb").innerHTML=`<div class="fb ${r.ok?"good":"bad"}"><b>${r.ok?(window.__fun?__fun.good():"Goed gedaan! :)"):(r.note?"Bijna!":"Nog niet goed.")}</b>${r.ok?(r.tip?`<br>${esc(r.tip)}`:""):`${r.note?`<br>${esc(r.note)}`:""}<br>Jouw antwoord: ${u.kind==="mc"&&typeof u.o[0]!=="object"?rich(shown):esc(shown)}<br>Goed antwoord: <b>${u.kind==="mc"&&typeof u.o[0]!=="object"?rich(right):esc(right)}</b>${r.bad?`<br><b>Let op:</b> ${esc(r.bad)}`:""}`}<br>Waarom: ${rich(u.w||x.w)}</div>`;
   go.disabled=false;
   go.textContent=lastUnit()?"Bekijk resultaat":(c.guided&&R.si<x.steps.length-1?"Volgende stap":"Volgende vraag");
   q$("#fb").scrollIntoView({block:"nearest"});
