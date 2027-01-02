@@ -36,7 +36,7 @@ function home(){
    <button data-m="toets" class="${store.mode=="toets"?"on":""}">Toets</button></div>
   <p class="small">${store.mode=="oefen"?"Oefenen: na elke vraag zie je of het goed is en waarom.":"Toets: je ziet pas aan het eind wat goed en fout was."}</p>
   <h2>Wat wil je oefenen?</h2><div class="grid">${VAKKEN.map(v=>`<button class="main" data-v="${v.id}">${v.naam}${store.best[v.id]?`<br><small>Laatste keer: ${store.best[v.id]}</small>`:""}</button>`).join("")}</div>
-  <p class="small" id="off">${offline}</p><p class="small">Versie 8.1 (dagplan 28 dec tot 10 jan)</p>`;
+  <p class="small" id="off">${offline}</p><p class="small">Versie 8.2 (dagplan 28 dec tot 10 jan)</p>`;
   app.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{store.mode=b.dataset.m;save();home()});
   app.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>{const v=VAKKEN.find(v=>v.id==b.dataset.v);v.run?v.run(v):v.teksten?texts(v):start(v,round(v))});
   const vd=$("#vd");if(vd)vd.onclick=()=>__v5.vandaag();
